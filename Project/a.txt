@@ -1,0 +1,15 @@
+return rx.container(
+        rx.vstack(
+            rx.button('Next Module',on_click=ArrState.changeMod),
+            rx.button('Dashboard',on_click=ArrState.setDash),
+            rx.tabs.root(
+                rx.tabs.list(
+                    rx.foreach(ArrState.leftTabs[f'mod{ArrState.focusTab}'],getTabTrigs),                    
+                    style={'boxShadow':'inset 0 -1px 0 0 #a1a1a1','overflowX':'auto'}
+                ),
+                rx.foreach(ArrState.leftTabs[f'mod{ArrState.focusTab}'],getContent),
+                default_value='tab1',
+                style={'backgroundColor':'white','height':'85vh','width':'75vw'}
+            )
+        ),
+    )
